@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+ <head>
+     <meta charset="UTF-8">
+     <title>我的生活小记 - 整合版</title>
+     <style>
+         * { margin: 0; padding: 0; box-sizing: border-box; }
+         body { font-family: 微软雅黑; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+         /* 导航标签样式 */
+         .nav-tabs { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+         .nav-tabs button { border: none; background: none; padding: 8px 15px; cursor: pointer; font-size: 16px; color: #333; }
+         .nav-tabs button:hover { color: #007bff; }
+         .nav-tabs button.active { color: #007bff; border-bottom: 2px solid #007bff; }
+         /* 内容区域样式 */
+         .tab-content { line-height: 1.6; display: none; }
+         .tab-content.active { display: block; }
+         h1 { margin-bottom: 20px; color: #333; }
+         .item { margin-bottom: 25px; }
+         .item h3 { color: #555; margin-bottom: 8px; }
+     </style>
+ </head>
+ <body>
+     <!-- 导航标签 -->
+     <div class="nav-tabs">
+         <button class="tab-btn active" data-tab="home">主页</button>
+         <button class="tab-btn" data-tab="life">自我介绍</button>
+         <button class="tab-btn" data-tab="reading">阅读分享</button>
+         <button class="tab-btn" data-tab="hobby">兴趣爱好</button>
+         <button class="tab-btn" data-tab="about">关于我</button>
+     </div>
+     <!-- 主页内容 -->
+     <div class="tab-content active" id="home">
+         <h1>欢迎来到自我介绍</h1>
+         <p>这里是我记录日常、分享喜好的小空间，点击上方标签，看看我的生活碎片吧~</p >
+         <p>生活很慢，文字很长，希望能在这里留下一些温柔的痕迹。</p >
+     </div>
+     <!-- 自我介绍内容 -->
+     <div class="tab-content" id="life">
+         <h1>自我介绍</h1>
+         <div class="item">
+             <h3>我来自哪里</h3>
+             <p>河北保定</p >
+         </div>
+         <div class="item">
+             <h3>我毕业于哪里</h3>
+             <p>徐水综合高中</p >
+         </div>
+         <div class="item">
+             <h3>为人处世</h3>
+             <p>我对待同学有热情，对待家人有真情，对待对象....还没找到对象</p >
+         </div>
+     </div>
+     <!-- 阅读分享内容 -->
+     <div class="tab-content" id="reading">
+         <h1>阅读分享</h1>
+         <div class="item">
+             <h3>《小王子》</h3>
+             <p>重读还是会被打动——“所有大人最初都是孩子，只是很少有人记得。” 简单的故事里，藏着最柔软的温柔。</p >
+         </div>
+         <div class="item">
+             <h3>《瓦尔登湖》</h3>
+             <p>节奏很慢的书，适合安静的时候读。作者在湖边的生活，让我想起“简单即自由”的道理。</p >
+         </div>
+         <div class="item">
+             <h3>《一个人的朝圣》</h3>
+             <p>一场走路的旅行，也是一场和自己的对话。有时候，我们需要的只是“出发”的勇气。</p >
+         </div>
+     </div>
+     <!-- 兴趣爱好内容 -->
+     <div class="tab-content" id="hobby">
+         <h1>我的兴趣爱好</h1>
+         <div class="item">
+             <h3>打三角洲</h3>
+             <p>交战搜索，搞定就撤</p >
+         </div>
+         <div class="item">
+             <h3>和朋友一起旅游</h3>
+             <p>走过祖国大好河山，生活不止眼前的苟且还有诗和远方</p >
+         </div>
+     </div>
+     <!-- 关于我内容 -->
+     <div class="tab-content" id="about">
+         <h1>关于我</h1>
+         <p>我是一个喜欢记录生活的普通人，喜欢慢节奏的日子，也喜欢在文字里找生活的温度。</p >
+         <p>这网页看起来简单，实际一点也不难，但是就是很难</p >
+         <p>谢谢你来这里~</p >
+     </div>
+     <!-- 切换标签的JS -->
+     <script>
+         const tabBtns = document.querySelectorAll('.tab-btn');
+         const tabContents = document.querySelectorAll('.tab-content');
+         
+         tabBtns.forEach(btn => {
+             btn.addEventListener('click', () => {
+                 // 移除所有active状态
+                 tabBtns.forEach(b => b.classList.remove('active'));
+                 tabContents.forEach(c => c.classList.remove('active'));
+                 // 给当前点击的标签和对应内容加active
+                 btn.classList.add('active');
+                 const tabId = btn.getAttribute('data-tab');
+                 document.getElementById(tabId).classList.add('active');
+             });
+         });
+     </script>
+ </body>
+ </html>
